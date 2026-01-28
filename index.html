@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Mamah Tomi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #ff5722;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .menu-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-bottom: 40px;
+        }
+        .menu-item {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+            margin: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .order-form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        .order-form h2 {
+            text-align: center;
+        }
+        .order-form label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        .order-form select, .order-form input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .order-form button {
+            width: 100%;
+            padding: 10px;
+            background-color: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .payment-section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+            display: none; /* Sembunyikan awalnya, tampilkan setelah pesan */
+        }
+        .payment-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        .payment-icons img {
+            width: 50px;
+            height: 50px;
+        }
+        #qr-code {
+            margin-top: 20px;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+        audio {
+            display: none;
+        }
+        #play-music {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #ff5722;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+    </style>
+    <!-- Library QRCode.js untuk generate QR code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Warung Mamah Tomi</h1>
+        <p>Warung makan modern dengan hidangan khas Indonesia yang lezat dan cepat!</p>
+    </header>
+
+    <div class="container">
+        <section class="menu-section">
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/300x200?text=Seblak" alt="Seblak">
+                <h3>Seblak</h3>
+                <p>Hidangan pedas berbahan kerupuk. Pilih level kepedasan: 1-5.</p>
+                <p>Harga: Rp 15.000</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/300x200?text=Persamaan+Mie" alt="Persamaan Mie">
+                <h3>Persamaan Mie</h3>
+                <p>Variasi mie dengan topping unik. Pilih level rasa.</p>
+                <p>Harga: Rp 12.000</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/300x200?text=Sosis" alt="Sosis">
+                <h3>Sosis</h3>
+                <p>Pilih ukuran: Jumbo atau Kecil.</p>
+                <p>Harga: Jumbo Rp 10.000, Kecil Rp 8.000</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/300x200?text=Menu+Bakaran" alt="Menu Bakaran">
+                <h3>Menu Bakaran</h3>
+                <p>Ayam, sapi, atau seafood dengan saus spesial. Lihat menu lainnya di bawah.</p>
+                <p>Harga: Rp 20.000</p>
+                <p><em>Lainnya: Gorengan Rp 5.000, Minuman Rp 3.000, Dessert Rp 7.000.</em></p>
+            </div>
+        </section>
+
+        <section class="order-form">
+            <h2>Pesan Sekarang</h2>
+            <form id="orderForm">
+                <label for="menu">Pilih Menu:</label>
+                <select id="menu" required>
+                    <option value="">-- Pilih Menu --</option>
+                    <option value="seblak">Seblak (Rp 15.000)</option>
+                    <option value="mie">Persamaan Mie (Rp 12.000)</option>
+                    <option value="sosis-jumbo">Sosis Jumbo (Rp 10.000)</option>
+                    <option value="sosis-kecil">Sosis Kecil (Rp 8.000)</option>
+                    <option value="bakaran">Menu Bakaran (Rp 20.000)</option>
+                    <option value="gorengan">Gorengan (Rp 5.000)</option>
+                    <option value="minuman">Minuman (Rp 3.000)</option>
+                    <option value="dessert">Dessert (Rp 7.000)</option>
+                </select>
+
+                <label for="level">Pilih Level (jika berlaku):</label>
+                <select id="level">
+                    <option value="">Tidak ada level</option>
+                    <option value="1">Level 1</option>
+                    <option value="2">Level 2</option>
+                    <option value="3">Level 3</option>
+                    <option value="4">Level 4</option>
+                    <option value="5">Level 5</option>
+                </select>
+
+                <label for="quantity">Jumlah:</label>
+                <input type="number" id="quantity" min="1" value="1" required>
+
+                <label for="payment-method">Metode Pembayaran:</label>
+                <select id="payment-method" required>
+                    <option value="">-- Pilih Metode --</option>
+                    <option value="dana">Dana</option>
+                    <option value="gopay">GoPay</option>
+                    <option value="qris">QRIS</option>
+                    <option value="ovo">OVO</option>
+                </select>
+
+                <button type="submit">Pesan dan Bayar</button>
+            </form>
+        </section>
+
+        <section class="payment-section" id="paymentSection">
+            <h2>Pembayaran Otomatis</h2>
+            <p>Total: <span id="totalPrice">Rp 0</span></p>
+            <p>Scan QR Code di bawah untuk pembayaran:</p>
+            <div id="qr-code"></div>
+            <p>Setelah pembayaran, pesanan Anda akan diproses otomatis.</p>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Warung Mamah Tomi. Semua hak dilindungi.</p>
+    </footer>
+
+    <!-- Musik yang bagus dan modern saat memasuki website -->
+    <audio id="background-music" loop>
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav"> <!-- Ganti dengan URL musik modern, e.g., instrumental pop -->
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <button id="play-music">Play Musik</button>
+
+    <script>
+        const audio = document.getElementById('background-music');
+        const playButton = document.getElementById('play-music');
+
+        playButton.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playButton.textContent = 'Pause Musik';
+            } else {
+                audio.pause();
+                playButton.textContent = 'Play Musik';
+            }
+        });
+
+        // Simulasi pembayaran otomatis
+        const orderForm = document.getElementById('orderForm');
+        const paymentSection = document.getElementById('paymentSection');
+        const totalPriceSpan = document.getElementById('totalPrice');
+        const qrCodeDiv = document.getElementById('qr-code');
+
+        const prices = {
+            seblak: 15000,
+            mie: 12000,
+            'sosis-jumbo': 10000,
+            'sosis-kecil': 8000,
+            bakaran: 20000,
+            gorengan: 5000,
+            minuman: 3000,
+            dessert: 7000
+        };
+
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const menu = document.getElementById('menu').value;
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const paymentMethod = document.getElementById('payment-method').value;
+
+            if (!menu || !paymentMethod) {
+                alert('Pilih menu dan metode pembayaran!');
+                return;
+            }
+
+            const price = prices[menu];
+            const total = price * quantity;
+            totalPriceSpan.textContent = `Rp ${total.toLocaleString()}`;
+
+            // Generate QR Code simulasi (dalam dunia nyata, ini akan dari API pembayaran)
+            const qrData = `Pembayaran ${paymentMethod} untuk ${menu} x${quantity} - Total Rp ${total}`;
+            qrCodeDiv.innerHTML = ''; // Clear previous QR
+            new QRCode(qrCodeDiv, {
+                text: qrData,
+                width: 128,
+                height: 128
+            });
+
+            paymentSection.style.display = 'block';
+            alert('Pesanan diterima! Scan QR untuk bayar. (Simulasi: Pembayaran otomatis akan dikonfirmasi.)');
+        });
+    </script>
+</body>
+</html>
